@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marquee Lavs - Exclusive Expo Offer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .event-badge {
+            background: #c9a961;
+            color: #1a1a2e;
+            padding: 0.75rem 1.5rem;
+            margin: 1.5rem 1.5rem 0;
+            border-radius: 8px;
+            font-weight: 600;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+        
+        .hero-section {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(to bottom, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .hero-section h1 {
+            font-size: 1.8rem;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .offer-box {
+            background: linear-gradient(135deg, #c9a961 0%, #d4b975 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.3);
+        }
+        
+        .offer-box h2 {
+            color: #1a1a2e;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .offer-box p {
+            color: #1a1a2e;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .offer-details {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #c9a961;
+        }
+        
+        .offer-details h3 {
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .offer-details ul {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .offer-details li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .offer-details li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #c9a961;
+            font-weight: bold;
+        }
+        
+        .content {
+            padding: 0 1.5rem 2rem;
+        }
+        
+        .form-section {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .form-section h3 {
+            color: #1a1a2e;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c9a961;
+        }
+        
+        .payment-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+        
+        .payment-section h4 {
+            text-align: center;
+            color: #1a1a2e;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        
+        .payment-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-direction: column;
+        }
+        
+        .payment-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .stripe-btn {
+            background: #635bff;
+            color: white;
+        }
+        
+        .stripe-btn:hover {
+            background: #5348e8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 91, 255, 0.4);
+        }
+        
+        .venmo-btn {
+            background: #008CFF;
+            color: white;
+        }
+        
+        .venmo-btn:hover {
+            background: #0074d9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 140, 255, 0.4);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #c9a961 0%, #d4b975 100%);
+            color: #1a1a2e;
+            margin-top: 1.5rem;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(201, 169, 97, 0.4);
+        }
+        
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+        }
+        
+        .contact-info {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .contact-info a {
+            color: #c9a961;
+            text-decoration: none;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #c9a961;
+            padding: 1rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #856404;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            border: 2px solid #c3e6cb;
+            color: #155724;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">Marquee Lavs</div>
+            <div class="tagline">Luxury Restroom Trailers</div>
+        </div>
+        
+        <div class="event-badge">
+            🎉 Happily Ever Expo Special - November 2, 2025
+        </div>
+        
+        <div class="hero-section">
+            <h1>Exclusive Expo Offer</h1>
+            
+            <div class="offer-box">
+                <h2>$250</h2>
+                <p>Hold Your Wedding Date for 48 Hours</p>
+                <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.9;">100% Refundable • Applied to Your Invoice if You Book</p>
+            </div>
+            
+            <div class="note">
+                <strong>Limited Time:</strong> This exclusive offer is only available to attendees of the Happily Ever Expo at Sea Crest Hotel, Falmouth, MA. Visit our trailer outside the front door!
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="offer-details">
+                <h3>What's Included in our Basic Wedding Package:</h3>
+                <ul>
+                    <li>Delivery & setup (≤ 50 miles)</li>
+                    <li>A/C & heat, porcelain fixtures</li>
+                    <li>Running water, touchless faucets</li>
+                    <li>110V/20-amp electric</li>
+                    <li>Standard cleaning & restocking</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="form-section">
+            <h3>Reserve Your Date Now</h3>
+            <div class="success-message" id="successMessage">
+                ✓ Thank you! We'll be in touch within 24 hours to confirm your hold.
+            </div>
+            
+            <form id="reservationForm">
+                <div class="form-group">
+                    <label for="name">Your Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="weddingDate">Wedding Date *</label>
+                    <input type="date" id="weddingDate" name="weddingDate" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="venue">Venue / Location (Optional)</label>
+                    <input type="text" id="venue" name="venue">
+                </div>
+                
+                <button type="submit" class="payment-btn submit-btn">Submit Information</button>
+            </form>
+            
+            <div class="payment-section">
+                <h4>Complete Your $250 Hold Payment</h4>
+                <div class="payment-buttons">
+                    <a href="https://buy.stripe.com/6oU6oJ9SC4w3dr40yZcfK00" class="payment-btn stripe-btn" target="_blank">
+                        Pay Now
+                    </a>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                    Submit your information first, then complete payment to secure your hold.
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Questions? We're here to help!</p>
+            <div class="contact-info">
+                <p>📧 <a href="mailto:info@marqueelavs.com">info@marqueelavs.com</a></p>
+                <p>📱 <a href="tel:5084442612">(508) 444-2612</a></p>
+            </div>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; opacity: 0.8;">
+                Serving Southern New England
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('reservationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Get form data
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                weddingDate: document.getElementById('weddingDate').value,
+                venue: document.getElementById('venue').value,
+                source: 'Happily Ever Expo - Sea Crest Hotel, Falmouth, MA'
+            };
+            
+            try {
+                const response = await fetch('/.netlify/functions/send-email', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    // Show success message
+                    document.getElementById('successMessage').classList.add('show');
+                    
+                    // Scroll to success message
+                    document.getElementById('successMessage').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    
+                    // Reset form
+                    this.reset();
+                } else {
+                    alert('There was an error submitting your information. Please try again or call us at (508) 444-2612.');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('There was an error submitting your information. Please try again or call us at (508) 444-2612.');
+            } finally {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
